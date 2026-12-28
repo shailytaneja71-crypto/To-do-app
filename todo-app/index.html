@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A modern personal task dashboard for organizing daily work."
+    />
+    <title>Lavender Tasks</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 12.5l4 4L19 6" />
+            </svg>
+          </span>
+          <span>Lavender Tasks</span>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" type="button" data-nav-filter="all">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z" />
+            </svg>
+            Dashboard
+          </button>
+          <button class="nav-item" type="button" data-nav-filter="all">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+            </svg>
+            All tasks
+          </button>
+          <button class="nav-item" type="button" data-nav-filter="active">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            Active
+          </button>
+          <button class="nav-item" type="button" data-nav-filter="completed">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M8 12l2.5 2.5L16 9" />
+            </svg>
+            Completed
+          </button>
+        </nav>
+
+        <button class="sidebar-add" type="button" id="sidebarAddButton">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          Add new task
+        </button>
+
+        <div class="sidebar-tip">
+          <span class="tip-icon" aria-hidden="true">✦</span>
+          <p><strong>Stay focused</strong><br />Small steps make big progress.</p>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="todayDate"></p>
+            <h1>Welcome back!</h1>
+            <p class="welcome-copy">Let's make today productive.</p>
+          </div>
+          <button class="mobile-add" type="button" id="mobileAddButton" aria-label="Add a task">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+        </header>
+
+        <section class="stats-grid" aria-label="Task overview">
+          <article class="stat-card stat-total">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+              </svg>
+            </div>
+            <div>
+              <p>Total tasks</p>
+              <strong id="totalCount">0</strong>
+            </div>
+          </article>
+          <article class="stat-card stat-completed">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M8 12l2.5 2.5L16 9" />
+              </svg>
+            </div>
+            <div>
+              <p>Completed</p>
+              <strong id="completedCount">0</strong>
+            </div>
+          </article>
+          <article class="stat-card stat-pending">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </div>
+            <div>
+              <p>Pending</p>
+              <strong id="pendingCount">0</strong>
+            </div>
+          </article>
+        </section>
+
+        <section class="task-panel" aria-labelledby="taskPanelTitle">
+          <div class="panel-header">
+            <div>
+              <h2 id="taskPanelTitle">My Tasks</h2>
+              <p>Plan, prioritize and complete your work.</p>
+            </div>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M16 16l5 5" />
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Search tasks..."
+                aria-label="Search tasks"
+              />
+            </div>
+          </div>
+
+          <form class="task-form" id="taskForm">
+            <label class="sr-only" for="taskInput">Task name</label>
+            <input
+              type="text"
+              id="taskInput"
+              placeholder="What needs to be done?"
+              maxlength="120"
+              autocomplete="off"
+              required
+            />
+            <label class="sr-only" for="priorityInput">Priority</label>
+            <select id="priorityInput" aria-label="Task priority">
+              <option value="low">Low priority</option>
+              <option value="medium" selected>Medium priority</option>
+              <option value="high">High priority</option>
+            </select>
+            <label class="sr-only" for="dueDateInput">Due date</label>
+            <input type="date" id="dueDateInput" aria-label="Due date" />
+            <button type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Add task
+            </button>
+          </form>
+
+          <div class="filter-row">
+            <div class="filter-tabs" role="group" aria-label="Filter tasks">
+              <button class="filter-button active" type="button" data-filter="all">
+                All
+              </button>
+              <button class="filter-button" type="button" data-filter="active">
+                Active
+              </button>
+              <button class="filter-button" type="button" data-filter="completed">
+                Completed
+              </button>
+            </div>
+            <span class="visible-count" id="visibleCount">0 tasks</span>
+          </div>
+
+          <div class="task-list" id="taskList" aria-live="polite"></div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M9 11l2 2 4-4M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2z" />
+              </svg>
+            </div>
+            <h3 id="emptyTitle">No tasks yet</h3>
+            <p id="emptyCopy">Add your first task above and start planning your day.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
